@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202c27">
+<title>What a Way Leader Does — The Way Leader</title>
+<meta name="description" content="The duty in behaviour, not in qualities. What it looks like on an ordinary Tuesday, written so a man can hold himself against it alone. Nothing here is scored and nobody is graded.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%23202c27'/%3E%3Cpath d='M8 11l6 20 6-14 6 14 6-20' fill='none' stroke='%23dbc18b' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a Way Leader Does — the duty, in behaviour">
+<meta property="og:description" content="Not a creed and not a list of qualities. What the duty looks like on an ordinary Tuesday. Nothing here is scored and nobody is graded.">
+<meta property="og:url" content="https://vancebatts-ui.github.io/the-way-leader/what-a-way-leader-does.html">
+<link rel="stylesheet" href="style.css">
+<style>
+/* The duty in behaviour. Built to be read once and then printed and carried. */
+.sheet-head{max-width:1440px;margin:auto;padding:26px 5.5%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--line);gap:30px;flex-wrap:wrap}
+.sheet-wrap{max-width:1440px;margin:auto;padding:68px 5.5% 90px}
+.sheet-wrap:focus{outline:none}        /* skip-link target; never in the tab order */
+.sheet-wrap .eyebrow{color:#806238;margin-bottom:14px}
+.sheet-wrap h1{font-size:clamp(38px,4.6vw,56px);letter-spacing:-1.2px;margin:0 0 30px;max-width:22ch}
+.panel{max-width:68ch}
+.prose p{color:var(--muted);font-size:17px;line-height:1.75;margin:0 0 19px}
+.prose p:last-child{margin-bottom:0}
+.prose b{color:var(--ink);font-weight:600}
+.prose p.lead-note{font-size:19px;line-height:1.68;color:#4a5146;margin-bottom:22px}
+
+/* the creed, quoted back — his own words, the half that is already written */
+.creedquote{border-left:2px solid #b79b64;padding:3px 0 3px 22px;margin:0 0 30px;
+  font:italic 24px/1.42 var(--serif);color:var(--ink);max-width:62ch}
+.creedquote cite{display:block;font:12px/1.5 var(--sans);letter-spacing:1.6px;text-transform:uppercase;
+  font-style:normal;color:#806238;margin-top:13px}
+
+.prose h2{font:600 13px/1.4 var(--sans);letter-spacing:2.1px;text-transform:uppercase;
+  color:#806238;margin:52px 0 7px;padding-top:21px;border-top:1px solid var(--line)}
+.prose h2:first-of-type{margin-top:46px}
+.prose h3{font:400 clamp(25px,2.6vw,31px)/1.26 var(--serif);color:var(--ink);
+  letter-spacing:-.4px;margin:0 0 17px;text-wrap:balance}
+
+/* the behaviour lists: a label in his words, then what it actually is */
+.acts{list-style:none;margin:0 0 4px;padding:0;counter-reset:act}
+.acts li{position:relative;padding:0 0 19px 0;margin:0}
+.acts li:last-child{padding-bottom:0}
+.prose .acts p{margin:0}
+.prose .acts p.act{color:#4a5146;font-size:16.5px;line-height:1.72}
+.acts b{color:var(--ink)}
+
+/* the four surfaces and the four questions: numbered, because he will count them off */
+.numbered{list-style:none;margin:0;padding:0;counter-reset:num}
+.numbered li{position:relative;padding:0 0 20px 44px;counter-increment:num}
+.numbered li:last-child{padding-bottom:0}
+.numbered li::before{content:counter(num);position:absolute;left:0;top:1px;
+  font:500 13px/1 var(--sans);color:#775f34;letter-spacing:.5px;
+  width:25px;height:25px;border:1px solid #cbbf9f;border-radius:50%;
+  display:flex;align-items:center;justify-content:center}
+.prose .numbered p{margin:0;color:#4a5146;font-size:16.5px;line-height:1.72}
+
+/* the plain-question list: no numbers, because they are asked one at a time */
+.asks{list-style:none;margin:0;padding:0}
+.asks li{border-bottom:1px solid #ddd5c2;padding:14px 0}
+.asks li:first-child{border-top:1px solid #ddd5c2}
+.prose .asks p{margin:0;font:400 20px/1.42 var(--serif);color:var(--ink)}
+
+/* the three assignments */
+.assigns{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.assigns li{border:1px solid var(--line);background:#efe9db;padding:19px 21px}
+.prose .assigns p{margin:0;color:#4a5146;font-size:16px;line-height:1.7}
+.prose .assigns p.title{font:600 13px/1.4 var(--sans);letter-spacing:1.3px;text-transform:uppercase;
+  color:#6b5730;margin:0 0 8px}
+
+/* the measure — the one sentence the page is built to arrive at */
+.measure{border-left:2px solid #b79b64;padding:3px 0 3px 22px;margin:0 0 20px;
+  font:400 clamp(26px,3vw,33px)/1.3 var(--serif);color:var(--ink);max-width:54ch}
+
+/* the rule that outranks the page */
+.hard{border:1px solid #c8ac78;background:#efe6d2;padding:22px 24px;margin:48px 0 0}
+.prose .hard p{color:#4a5146;font-size:15px;line-height:1.72;margin:0}
+.prose .hard p.eyebrow{color:#775f34;font-size:12px;line-height:1.5;margin:0 0 9px}
+.hard b{color:var(--ink);font-weight:600}
+
+.sheet-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:38px;max-width:68ch}
+.sheet-actions button{display:inline-flex;gap:18px;align-items:center;background:var(--ink);
+  color:var(--paper);border:0;padding:14px 22px;font:500 14px var(--sans);cursor:pointer}
+.sheet-actions button:hover{background:#3b4f43}
+.sheet-actions .text-link{border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+@media(max-width:700px){
+  .sheet-head{padding:23px 6%;gap:18px}
+  .sheet-wrap{padding:44px 6% 60px}
+  .sheet-wrap h1{font-size:clamp(33px,8.4vw,44px);letter-spacing:-.8px;margin-bottom:24px}
+  .prose p{font-size:16px}
+  .prose p.lead-note{font-size:17.5px}
+  .creedquote{font-size:21px;padding-left:18px}
+  .prose h2{margin-top:44px}
+  .prose .acts p.act,.prose .numbered p{font-size:16px}
+  .prose .asks p{font-size:18px}
+  .numbered li{padding-left:38px}
+  .measure{padding-left:18px}
+  .hard{padding:19px 18px}
+  .sheet-actions button{width:100%;justify-content:space-between}
+}
+
+/* ─── print: a man should be able to carry this in the truck ─── */
+@media print{
+  @page{margin:14mm 14mm}
+  html,body{background:#fff!important;color:#000}
+  .skip,.sheet-head,.sheet-actions,footer{display:none!important}
+  .sheet-wrap{max-width:none;padding:0}
+  .sheet-wrap h1{font-size:27px;margin-bottom:16px;letter-spacing:-.3px;max-width:none}
+  .sheet-wrap .eyebrow{margin-bottom:9px;color:#555}
+  .panel{max-width:none}
+  .prose p{color:#1a1a1a;font-size:10.5pt;line-height:1.46;margin-bottom:10px;orphans:3;widows:3}
+  .prose p.lead-note{font-size:11.5pt;margin-bottom:14px}
+  .prose b,.hard b,.creedquote,.measure{color:#000}
+  .creedquote{border-left-color:#777;font-size:12pt;padding:1px 0 1px 16px;margin-bottom:16px}
+  .creedquote cite{color:#555;margin-top:8px}
+  .prose h2{color:#444;font-size:10pt;letter-spacing:1.6px;margin:14px 0 5px;padding-top:8px;
+    border-top:1px solid #bbb;break-after:avoid}
+  .prose h3{font-size:14.5pt;margin-bottom:8px;break-after:avoid}
+  .acts li{padding-bottom:7px;break-inside:avoid}
+  .prose .acts p.act,.prose .numbered p{font-size:10.5pt;line-height:1.46}
+  .numbered li{padding-bottom:7px;padding-left:34px;break-inside:avoid}
+  .numbered li::before{border-color:#999;color:#444;width:21px;height:21px;font-size:10px}
+  .asks li{padding:9px 0;border-bottom:1px solid #bbb;break-inside:avoid}
+  .asks li:first-child{border-top:1px solid #bbb}
+  .prose .asks p{font-size:13pt}
+  .assigns{gap:8px}
+  .assigns li{border:1px solid #999;background:#fff;padding:10px 14px;break-inside:avoid}
+  .prose .assigns p{font-size:10pt;line-height:1.5}
+  .prose .assigns p.title{font-size:9.5pt;margin-bottom:5px;color:#333}
+  .measure{border-left-color:#777;font-size:17pt;padding-left:16px;margin-bottom:13px}
+  .hard{border:1px solid #888;background:#fff;padding:14px 16px;margin-top:12px;break-inside:avoid}
+  .prose .hard p{color:#1a1a1a;font-size:10pt}
+  .prose .hard p.eyebrow{color:#555;font-size:9.5pt;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#duty">Skip to the duty</a>
+
+<header class="sheet-head">
+  <a class="brand" href="index.html" aria-label="The Way Leader home"><span class="brandmark">W</span><span>THE WAY LEADER<small>TRUTH · DISCIPLINE · SERVICE</small></span></a>
+  <nav aria-label="Main navigation"><a class="nav-cta" href="index.html#book">The book <span aria-hidden="true">↗</span></a></nav>
+</header>
+
+<main class="sheet-wrap" id="duty" tabindex="-1">
+  <p class="eyebrow">The duty, in behaviour</p>
+  <h1>What a Way Leader does</h1>
+
+  <div class="panel prose">
+    <blockquote class="creedquote">Today I will be difficult to provoke and quick to listen. I will
+      speak truth without cruelty. I will show mercy without abandoning justice. I will protect those
+      entrusted to me. I will strengthen the weak. I will teach what I know. I will remain teachable
+      about what I don&rsquo;t know. I will not confuse comfort with peace. I will not confuse aggression
+      with strength. I will not confuse popularity with righteousness. I will not demand from another
+      what I refuse to demand from myself.<cite>The Way Leader Creed — the Morning Muster</cite></blockquote>
+
+    <p class="lead-note">The creed is already written. This page is the other half of it: what those
+      sentences look like on an ordinary Tuesday, when nobody is watching and nothing is being written
+      down about you.</p>
+
+    <p>It is not a list of qualities and it is not a test. There is no score here, no threshold, and
+      nobody to hand it to. <b>It is written so a man can hold himself against it alone.</b></p>
+
+    <h2>One / The day</h2>
+    <h3>What the duty asks before anyone asks you for anything.</h3>
+    <ul class="acts" role="list">
+      <li><p class="act"><b>You draw near first.</b> Prayer, then a passage read in its context —
+        not a verse lifted out to prove the thing you already believed when you sat down.</p></li>
+      <li><p class="act"><b>You act on one teaching before the day is out.</b> Not study it. Not agree
+        with it. Do the thing it says, once, today.</p></li>
+      <li><p class="act"><b>You say it out loud when you are wrong</b> — in front of whoever heard you
+        be wrong, and the same day where that is possible.</p></li>
+      <li><p class="act"><b>You keep the promise nobody is checking.</b> The one with no witness and no
+        consequence is the one that tells you what you are.</p></li>
+      <li><p class="act"><b>Somebody in your own house gets your best hour.</b> Not the hour you have
+        left after everyone else got theirs. Whatever the good hour of your day turns out to be, on an
+        ordinary Tuesday it goes to them.</p></li>
+      <li><p class="act"><b>At night you name the one place you fell short</b> and decide the repair
+        before you sleep. Then you begin again in the morning without dragging it behind you.</p></li>
+    </ul>
+
+    <h2>Two / The four places it actually shows</h2>
+    <h3>Character does not fire on a good day.</h3>
+    <p>A man can hold a shape for a week. These are the four situations where what he actually is comes
+      out, and this work will bring you all four in time:</p>
+    <ol class="numbered" role="list">
+      <li><p><b>Conflict with someone above you.</b> Not a disagreement with a man who needs you — a
+        disagreement with a man who can cost you something.</p></li>
+      <li><p><b>Public criticism of your own work.</b> Said in a room, with other people listening,
+        about a thing you made and signed.</p></li>
+      <li><p><b>Money that is not yours.</b> Whose it is, what you did with it, whether anybody had to
+        ask twice, and whether the account would read the same if someone opened it tonight.</p></li>
+      <li><p><b>An emergency you did not schedule.</b> The call at a bad hour, on a day already full,
+        from somebody who is not convenient.</p></li>
+    </ol>
+    <p>If you have been in none of these lately, then you do not know yet. That is not a mark against
+      you. It only means those four have not come to you yet, and they will.</p>
+
+    <h2>Three / The six weeks after you are corrected</h2>
+    <h3>The correction is not the test. What you do for the next six weeks is.</h3>
+    <p>When a man with less standing than you — younger, newer, under you, nobody's idea of an
+      authority — tells you that you were wrong, almost every man can take it well in the room.
+      Six weeks later, ask yourself these four and answer them honestly:</p>
+    <ol class="numbered" role="list">
+      <li><p><b>Did you implement it?</b> Not consider it, not thank him for it. Do it.</p></li>
+      <li><p><b>Did his standing with you change?</b> Is he invited to the same things, trusted with
+        the same work, listened to the same way he was the week before?</p></li>
+      <li><p><b>Did you bring it up again?</b> Relitigating a settled correction is how a man takes it
+        back without ever admitting he took it back.</p></li>
+      <li><p><b>Did you recruit?</b> Did you go and find people who would agree with you about it
+        afterwards?</p></li>
+    </ol>
+    <p>Nobody but you will ever know how you answered those four. That is the point of them.</p>
+
+    <h2>Four / Four questions, asked of yourself</h2>
+    <h3>Behaviour, not impressions.</h3>
+    <p>Answer them about yourself, in your own words. This is not a form to hand anybody and not a set
+      of answers to go collecting — nothing here is rated, nothing is totalled, and nothing about you
+      belongs in another man's file:</p>
+    <ul class="asks" role="list">
+      <li><p>How do you handle money?</p></li>
+      <li><p>What did you do the last time you were wrong in front of people?</p></li>
+      <li><p>Has anyone's standing with you ever changed after they disagreed with you?</p></li>
+      <li><p>When you are alone with a child who is not yours, who else is in the room?</p></li>
+    </ul>
+    <p>The fourth one is not a question about your character. It is a question about your habits, and
+      the right answer is a name — because what actually protects a child is another adult in the room,
+      never a man's confidence about himself.</p>
+
+    <h2>Five / Work with edges on it</h2>
+    <h3>The duty is not a title, and almost none of it waits on permission.</h3>
+    <p>Nearly all of this work needs nobody's permission to begin. If you want work with edges, take
+      one of these three. Give it a scope and an end date <b>before</b> you start:</p>
+    <ul class="assigns" role="list">
+      <li><p class="title">Teach a table through three chapters</p>
+        <p>Three or four men. Your kitchen table or a break room. Three chapters of one book of
+          Scripture — and then it is finished, on purpose.</p></li>
+      <li><p class="title">Carry one man through one hard season</p>
+        <p>One man, by name. One season — and you show up until the season ends, not until it gets
+          uncomfortable. <b>You are not his therapist and you are not his doctor.</b> Some of what he
+          is carrying will be past you, and the work then is to stay beside him while you get him to
+          somebody qualified — not to handle it alone.</p></li>
+      <li><p class="title">Make one thing the group did not have</p>
+        <p>A study sheet. A ride schedule. A meal rotation. A list of men who answer the phone at two
+          in the morning. Build the thing that was missing.</p></li>
+    </ul>
+
+    <h2>Six / What the duty does not ask</h2>
+    <h3>Three things nobody will tell you, so they are written here.</h3>
+    <ul class="acts" role="list">
+      <li><p class="act"><b>It does not ask you to be first.</b> When this work is one day carried
+        formally, no man will carry a charge in his first year among us, and there will be no faster
+        path for a gifted one. The exception made for the exceptional man is the first move of every
+        house that later has to be escaped.</p></li>
+      <li><p class="act"><b>It does not ask you to hold it forever.</b> A duty is one named piece of
+        work for one named season, and it ends on its date. <b>A term that ends is not a man who
+        fell.</b></p></li>
+      <li><p class="act"><b>It does not ask anybody to read your heart.</b> Nothing on this page
+        reports what the Father or His Spirit has or has not done in you. The man who wrote it cannot
+        see that and does not claim to.</p></li>
+    </ul>
+
+    <h2>Seven / The measure</h2>
+    <h3>The creed at the top of this page already named it, and it is the only measure here.</h3>
+    <div class="measure">My leadership will be measured by what grows around me.</div>
+    <p>Not by what you know. Not by how many agree with you. Not by the size of the room. By what is
+      actually growing in the people who have to live with you — which takes longer than a week to
+      see, and which you can look at honestly without anyone's help and without anyone's permission.</p>
+
+    <div class="hard">
+      <p class="eyebrow">Hard rule</p>
+      <p>This page grades nobody. There is no number on it, no rank, no list of men, and nobody to send
+        it to. It says what the duty asks — never whether any man is fit to carry it. <b>If you ever
+        find it used to decide something about a man, it is being misused, and that decision has to be
+        made again without it.</b></p>
+    </div>
+  </div>
+
+  <div class="sheet-actions">
+    <button type="button" id="duty-print">Print this page <span aria-hidden="true">↗</span></button>
+    <a class="text-link" href="index.html#discipleship">Back to the Way</a>
+  </div>
+</main>
+
+<footer>
+  <a class="footer-brand" href="index.html">THE WAY LEADER</a>
+  <p>Seek truth. Follow Yeshua. Serve the Father.</p>
+  <a href="index.html#book">The book <span aria-hidden="true">↗</span></a>
+</footer>
+
+<script>
+document.getElementById('duty-print').addEventListener('click',function(){window.print()});
+</script>
+</body></html>
