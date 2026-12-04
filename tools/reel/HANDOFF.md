@@ -50,20 +50,37 @@ at the throat at thumbnail scale (the Post 4 regeneration already moved the fist
 reading it*, so that run's Post 5 findings were contaminated and partly unusable. Never change the
 inputs under a running review.
 
-## SHIPPED 2026-11-14 00:49 ET — this job is DONE
+## RENDERED AND STAGED 2026-11-14 00:49 ET — but only Post 4 fired that week
 
-Vance approved all three ("Go, Brother"). Pushed as commit `98c7117` and swapped into
-Metricool. Nothing is outstanding.
+Vance approved all three cuts ("Go, Brother"). Pushed as commit `98c7117` and swapped into
+Metricool.
 
-| Post | Figure | Cut (live) | Fires | Metricool id | uuid |
+> **⚠️ CORRECTED 2026-12-02.** This section read *"SHIPPED — this job is DONE … Nothing is
+> outstanding"* and said all three were `draft:false`. **Only Post 4 ever published.** Posts 5
+> and 6 were re-created in Metricool at 00:04 on 2026-11-18 as `draft:true`, their stored dates
+> went by unfired, and they sat untouched for sixteen days. Tristan died 2026-11-17; the yes
+> never came, and nothing on disk recorded that. A later Achi read this file, believed it, and
+> told Vance the job was done. **The ids below are also stale — an update mints a new id.**
+> Approval of a *cut* is not publication of a *post*. Write what the API says, not what the
+> plan intended.
+
+| Post | Figure | Cut (live) | Fired | Metricool id | uuid |
 |---|---|---|---|---|---|
-| 4 — The War Within | Judean man, fist at the jaw | `WL-Post04-The-War-Within-Reel-v3.mp4` | Mon 11/16 10:00 | 427756554 | -3543980373235055961 |
-| 5 — Cost of the Covenant | Black African hand on the tzitzit | `WL-Post05-Cost-of-the-Covenant-Reel-v4.mp4` | Wed 11/18 10:00 | 427756642 | 4357966642178835969 |
-| 6 — The Furnace | Judean man in the fire | `WL-Post06-The-Furnace-Reel-v4.mp4` | Fri 11/20 10:00 | 427756714 | -895706748583525836 |
+| 4 — The War Within | Judean man, fist at the jaw | `WL-Post04-The-War-Within-Reel-v3.mp4` | **Mon 11/16 10:00 ✓ published** | 427756554 | -3543980373235055961 |
+| 5 — Cost of the Covenant | Black African hand on the tzitzit | `WL-Post05-Cost-of-the-Covenant-Reel-v4.mp4` | ~~Wed 11/18~~ → **Fri 2026-12-04 10:00** | ~~427756642~~ → `451944458` | 4357966642178835969 |
+| 6 — The Furnace | Judean man in the fire | `WL-Post06-The-Furnace-Reel-v4.mp4` | ~~Fri 11/20~~ → **Mon 2026-12-07 10:00** | ~~427756714~~ → `451944594` | -895706748583525836 |
 
-All three: `draft:false`, `isAiGenerated:true`, real `mediaAltText`, captions verbatim and
+**Posts 5 and 6 re-armed 2026-12-02 22:05 ET on his explicit yes** — *"run 5 fridy and 6
+monday."* Both now `draft:false`, provider `PENDING`, `autoPublish:true`, dates in the future
+(a past date never fires, so clearing the draft flag alone would have done nothing). Captions
+and alt text verified byte-identical to the pre-update state by
+`scratchpad/verify-ig-5-6.py` — 43 checks, including that the dates really fall on a Friday and
+a Monday, that the uuids survived, that the ids changed, and that the two don't collide.
+
+All three: `isAiGenerated:true`, real `mediaAltText`, captions verbatim and
 untouched. Served from `https://vancebatts-ui.github.io/the-way-leader/media/` — all 200, and
-each one's sha256 verified against both the local render and Metricool's stored copy.
+each one's sha256 verified against both the local render and Metricool's stored copy. The two
+staged videos were re-checked 2026-12-02 on Metricool's own CDN: both HTTP 200, ~14.4 MB.
 `WL-Post06-The-Furnace-Reel-v2.mp4` (the European figure) was deleted and now 404s.
 
 Final measurements on the shipped set: horizontal-band score 0.0 / −9.6 / 0.0 (the rejected
