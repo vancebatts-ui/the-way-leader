@@ -3,7 +3,9 @@ Pure stdlib so it runs without numpy. Writes score.wav (44.1 kHz, 16-bit stereo)
 import math, wave, struct, array, sys
 
 SR = 44100
-DUR = 12.0
+# optional argv[2] = length in seconds (default 12); melody timing scales with it
+DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 12.0
+K = DUR / 12.0
 N = int(SR * DUR)
 L = array.array('d', [0.0]) * N
 R = array.array('d', [0.0]) * N
@@ -73,6 +75,21 @@ PIECES = {
     'covenant': (((D3, 0.10), (F3, 0.075), (A3, 0.07), (E4, 0.04)), (F4, E4n, D4, D4)),
     # Post 6, The Furnace: darker pad (no added 9th), descending, then one rise for the fourth man
     'furnace': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (F4, D4, 261.63, A4)),
+    # FURNACE WEEK (8s cuts). Days 1-6 share the dark pad; Day 7 turns to D major: ore to gold.
+    # Day 1, entering: stepping down into the fire F - E - D - A(below)
+    'fw1': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (F4, E4n, D4, A3)),
+    # Day 2, sustained heat: the same note pressed, then climbing D - D - E - F
+    'fw2': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (D4, D4, E4n, F4)),
+    # Day 3, not understanding it while it burns: rocks and is left hanging F - E - F - G
+    'fw3': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (F4, E4n, F4, G4)),
+    # Day 4, the ones who stayed: a gentle fall to rest A - G - F - D
+    'fw4': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (A4, G4, F4, D4)),
+    # Day 5, do not exit early: steps up and refuses to resolve D - E - F - E
+    'fw5': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (D4, E4n, F4, E4n)),
+    # Day 6, the fourth man: the Post 6 line, descending then one rise
+    'fw6': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (F4, D4, 261.63, A4)),
+    # Day 7, gold: D major, rising home to the octave F# - A - B - D
+    'fw7': (((D3, 0.10), (Fs3, 0.075), (A3, 0.07), (E4, 0.04)), (Fs4, A4, B4, D5)),
 }
 piece = sys.argv[1] if len(sys.argv) > 1 else 'calling'
 pad, melody = PIECES[piece]
@@ -87,7 +104,7 @@ for fr, a in pad:
 # sparse melody, four notes
 for (start, amp, pan, length), fr in zip(((1.0, 0.20, 0.15, 4.5), (3.9, 0.19, -0.1, 4.5),
                                           (6.7, 0.18, 0.1, 4.5), (9.2, 0.21, 0.0, 2.8)), melody):
-    add_piano(fr, amp, start, pan=pan, length=length)
+    add_piano(fr, amp, start * K, pan=pan, length=length)
 
 
 def reverb(x, wet=0.28):
@@ -115,7 +132,7 @@ R = reverb(R)
 # master fade: in over 0.4s, out over the last 2s
 for i in range(N):
     t = i / SR
-    g = min(1.0, t / 0.4) * min(1.0, (DUR - t) / 2.0)
+    g = min(1.0, t / 0.4) * min(1.0, (DUR - t) / min(2.0, DUR / 5))
     L[i] *= g
     R[i] *= g
 
