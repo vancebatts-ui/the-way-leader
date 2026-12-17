@@ -52,6 +52,28 @@ POSTS = {
         rule_y=1400, handle_y=1470, scrim_y0=740,
         contrast=1.06,
     ),
+    # Ch 8-10 (week of 12/21). Quote text is the card text in his caption-drafts doc, verbatim.
+    "post8": dict(
+        art="art8.png", chapter=8,
+        quote=["The most powerful men", "under God are the most", "fully submitted men."],
+        big=84, small=64, tag_y=1006, first_y=1112, step=104,
+        rule_y=1400, handle_y=1470, scrim_y0=520,
+        contrast=1.06,
+    ),
+    "post9": dict(
+        art="art9.png", chapter=9,
+        quote=["The assigned man", "does not chase", "every open door."],
+        big=96, small=74, tag_y=1006, first_y=1122, step=116,
+        rule_y=1400, handle_y=1470, scrim_y0=700,
+        contrast=1.06,
+    ),
+    "post10": dict(
+        art="art10.png", chapter=10,
+        quote=["No man was designed", "to walk alone.", "This is not sentiment.", "It is architecture."],
+        big=76, small=58, tag_y=972, first_y=1070, step=92,
+        rule_y=1400, handle_y=1470, scrim_y0=480,
+        contrast=1.06,
+    ),
 }
 
 

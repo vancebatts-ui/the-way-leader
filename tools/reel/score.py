@@ -90,6 +90,12 @@ PIECES = {
     'fw6': (((D3, 0.12), (F3, 0.085), (A3, 0.06)), (F4, D4, 261.63, A4)),
     # Day 7, gold: D major, rising home to the octave F# - A - B - D
     'fw7': (((D3, 0.10), (Fs3, 0.075), (A3, 0.07), (E4, 0.04)), (Fs4, A4, B4, D5)),
+    # Ch 8, The Submitted Man: D major, a bow that comes to rest A - F# - E - D
+    'submitted': (((D3, 0.10), (Fs3, 0.075), (A3, 0.07), (E4, 0.04)), (A4, Fs4, E4n, D4)),
+    # Ch 9, The Assignment: minor, a call sent out and held D - A - G - A
+    'assignment': (((D3, 0.10), (F3, 0.075), (A3, 0.07), (E4, 0.04)), (D4, A4, G4, A4)),
+    # Ch 10, The Brotherhood: D major, one voice lifts the other F# - E - F# - A
+    'brotherhood': (((D3, 0.10), (Fs3, 0.075), (A3, 0.07), (E4, 0.04)), (Fs4, E4n, Fs4, A4)),
 }
 piece = sys.argv[1] if len(sys.argv) > 1 else 'calling'
 pad, melody = PIECES[piece]
